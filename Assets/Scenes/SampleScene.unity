@@ -150,6 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GridGenerator
   _GridSize: {x: 100, y: 100}
   _CellSize: {x: 1, y: 1}
+  GridCenter: {x: 0, y: 0}
 --- !u!4 &157104768
 Transform:
   m_ObjectHideFlags: 0
