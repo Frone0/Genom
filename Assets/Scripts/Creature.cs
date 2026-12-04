@@ -1,17 +1,22 @@
 using System.Collections.Generic;
-public class Creature
+using Unity.Mathematics;
+using UnityEngine;
+public class Creature : MonoBehaviour
 {
-    float Health;
-    float MaxHealth;
-    float Fullness;
-    float MaxFullness;
-    float Energy;
-    float MaxEnergy;
-    float AttackCount;
-    bool ReproductionByDivision;
+    public float Health;
+    public float MaxHealth;
+    public float Fullness;
+    public float MaxFullness;
+    public float Energy;
+    public float MaxEnergy;
+    public float Strenght;
+    public bool ReproductionByDivision = true;
+    public bool IsPhotosynosis;
+    public Cell CurrentCell;
+
     Genom Genom;
 
-    Color color;
+    Color color; //Red - More MaxEnergy, Green - More MaxHp, Blue - Strenght
 
     public void GetGenomsFromParents(List<float> gen1,List<float> gen2)
     {
@@ -24,6 +29,32 @@ public class Creature
     public void SetValuesFromGenom()
     {
         MaxHealth = Genom.Gen[0];
+        MaxEnergy = Genom.Gen[1];
+        Strenght = Genom.Gen[2];
+
+        IsPhotosynosis = Genom.Gen[3] > 0;
+    }
+
+    public void SetColor()
+    {
+        float red = MaxEnergy + (IsPhotosynosis ? -30 : 30);
+        float green = MaxHealth + (IsPhotosynosis ? 30 : -30);
+        float blue = Strenght;
+
+        color = new Color(
+        Mathf.InverseLerp(-225, 225, red),
+        Mathf.InverseLerp(-225, 225, green),
+        Mathf.InverseLerp(-225, 225, blue));
+    }
+
+    public void SetCurrentCell()
+    {
+        CurrentCell = CellsManager.Instance.GetCell(transform.position);
+    }
+
+    public void ChangeFullness(int Amount)
+    {
+        Fullness = math.clamp(Fullness + Amount,0,MaxFullness);
     }
    
 }

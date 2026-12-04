@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Genom : MonoBehaviour
+public class Genom
 {
   public List<float> Gen = new List<float>();
 
