@@ -1,16 +1,31 @@
+using System.Collections.Generic;
 using UnityEngine;
-
+using System.Collections;
 public class CreaturesManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public List<CreatureInterface> Creatures = new List<CreatureInterface>();
+
+    public static CreaturesManager Instance;
+
+    void Awake()
     {
-        
+        Instance = this;
     }
 
-    // Update is called once per frame
-    void Update()
+    void Start()
     {
-        
+        StartCoroutine(EnergeConsumtionTimer());
+    }
+
+    IEnumerator EnergeConsumtionTimer()
+    {
+        while (true)
+        {
+            foreach(CreatureInterface c in Creatures)
+            {
+                c.EnergyConsumePerSec();
+            }
+            yield return new WaitForSeconds(1);
+        }
     }
 }

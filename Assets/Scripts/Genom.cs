@@ -7,10 +7,10 @@ public class Genom
 
   public void SetRandomValues()
   {
-  for(int i = 0; i < Gen.Count;i++)
-  {
-      Gen[i] = Random.Range(-10,10);
-  }
+    for(int i = 0; i < Gen.Count;i++)
+    {
+        Gen[i] = Random.Range(-10,10);
+    }
   }
 
   public void ConnectGenoms()

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CreatureInterface
+public interface CreatureInterface
 {
-    
+    public abstract void EnergyConsumePerSec();
 }

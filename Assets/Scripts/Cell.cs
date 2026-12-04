@@ -10,8 +10,8 @@ public class Cell
     public bool _Ocupied;
     public Color _CellColor;
     public CellType cellType;
-    public float Food;
-    public Cell[] neigbource = new Cell[8];
+    public int Food;
+    [NonSerialized] public Cell[] neigbource = new Cell[9];
 
     public void SetColor()
     {

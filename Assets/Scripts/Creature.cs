@@ -1,8 +1,11 @@
 using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
+using System;
 public class Creature : MonoBehaviour
 {
+    public float Age;
+    public float Mass;
     public float Health;
     public float MaxHealth;
     public float Fullness;
@@ -12,7 +15,8 @@ public class Creature : MonoBehaviour
     public float Strenght;
     public bool ReproductionByDivision = true;
     public bool IsPhotosynosis;
-    public Cell CurrentCell;
+    public int Vision;
+    [NonSerialized] public Cell CurrentCell;
 
     Genom Genom;
 
@@ -55,6 +59,16 @@ public class Creature : MonoBehaviour
     public void ChangeFullness(int Amount)
     {
         Fullness = math.clamp(Fullness + Amount,0,MaxFullness);
+    }
+
+    public void ChangeEnergy(float Amount)
+    {
+        Energy = math.clamp(Energy + Amount,0,MaxEnergy);
+    }
+
+    public void GainMass(int Amount)
+    {
+        Mass += Amount;
     }
    
 }
