@@ -17,6 +17,7 @@ public class Creature : MonoBehaviour
     public bool IsPhotosynosis;
     public int Vision;
     [NonSerialized] public Cell CurrentCell;
+    public FoodType FoodCanEat;
 
     Genom Genom;
 
@@ -59,6 +60,25 @@ public class Creature : MonoBehaviour
     public void ChangeFullness(int Amount)
     {
         Fullness = math.clamp(Fullness + Amount,0,MaxFullness);
+    }
+
+    public void Eat(IFood food)
+    {
+        int Amount = food.Eat();
+
+        Fullness += (int)(Amount / 1.2);
+        Energy += Amount * 1.5f;
+        Mass += Amount;
+    }
+
+    public IFood GetMyTypeFood(Cell cell)
+    {
+        if(FoodCanEat == FoodType.Plant && cell.plant != null)
+        {
+          return cell.plant;
+        }
+
+        return null;
     }
 
     public void ChangeEnergy(float Amount)

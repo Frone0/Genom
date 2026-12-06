@@ -1,3 +1,4 @@
+using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -27,7 +28,6 @@ public class CellsManager : MonoBehaviour
                _Cells[x, y] = new Cell{
                 _PlaceInGrid = new Vector2Int(x,y),
                 _WorldPosition = TileMap.GetCellCenterWorld(new Vector3Int(x,y,0)),
-                Food = UnityEngine.Random.Range(0,10)
                };
            }
        }
@@ -65,5 +65,10 @@ public class CellsManager : MonoBehaviour
     {
         Vector3Int cords = TileMap.WorldToCell(pos);
         return _Cells[cords.x,cords.y];
+    }
+
+    public Cell GetCellByCords(int x,int y)
+    {
+         return _Cells[x,y];
     }
 }

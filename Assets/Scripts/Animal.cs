@@ -1,10 +1,12 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
 public class Animal : Creature, CreatureInterface
 {
     bool IsWalking;
-    bool HaveCellWithaAnotherAnimal;
+    bool HaveCellWithAnotherAnimal;
+
     void Start()
     {
         CreaturesManager.Instance.Creatures.Add(this);
@@ -12,15 +14,28 @@ public class Animal : Creature, CreatureInterface
     void Update()
     {
         SetCurrentCell();
-        if(CurrentCell.Food > 0)
-        {
-        GetFood();
-        }
 
-        if(Fullness < 40 && Energy > 15)
-        {
-            Walk(FindCellWithFood());
-        }
+        if(IsHungry() && CanEat()) Eat(GetMyTypeFood(CurrentCell));
+        if(IsStarvingAndHaveEnergy()) Walk(FindCellWithFood());
+    }
+
+
+    bool IsHungry()
+    {
+        return Fullness < MaxFullness - 10;
+    }
+
+    bool IsStarvingAndHaveEnergy() 
+    {
+        return Fullness < 40 && Energy > 15;
+    }
+
+    bool CanEat()
+    {
+        IFood food = GetMyTypeFood(CurrentCell);
+
+        if(food == null || !food.CanBeEaten) return false;
+        return Fullness + food.Amount <= MaxFullness;
     }
 
     public void EnergyConsumePerSec()
@@ -57,8 +72,14 @@ public class Animal : Creature, CreatureInterface
 
     Cell FindCellWithFood()
     {
+        Func<Cell,bool> check = c => c.Meat > 0;
+        if(FoodCanEat == FoodType.Plant) 
+        {
+        check = c => c.plant.CanBeEaten;
+        }
 
-        Cell foodcell = CellsSearch.GetCellWithFood(CurrentCell,Vision);
+        
+        Cell foodcell = CellsSearch.FindNearest(CurrentCell,Vision, check);
 
         if(foodcell != null)
         {
@@ -66,14 +87,8 @@ public class Animal : Creature, CreatureInterface
         }
         else
         {
-            return CurrentCell.neigbource[Random.Range(0,8)];
+            return CurrentCell.neigbource[UnityEngine.Random.Range(0,8)];
         }
 
-    }
-
-    void GetFood()
-    {
-        ChangeFullness(CurrentCell.Food);
-        CurrentCell.Food = 0;
     }
 }

@@ -1,23 +1,43 @@
+using System;
+using Unity.Mathematics;
 using UnityEngine;
 
 public static class CellsSearch
 {
-    public static Cell GetCellWithFood(Cell CurrentCell,int Vision)
+     public static Cell FindNearest(Cell start,int Vision,Func<Cell,bool> IsMatch)
     {
-        foreach(Cell c in CurrentCell.neigbource)
+        CellsManager cellsManager = CellsManager.Instance;
+
+        Cell Best = null;
+        int BestDis = int.MaxValue;
+        
+        for(int r = 1; r < Vision;r++)
         {
-            if (c == null) continue;
-            if(c.Food > 5) return c;  
-            
-            if(Vision > 0)
+            for(int dx = -r; dx < r;dx++)
             {
-                foreach(Cell c1 in c.neigbource)
-                {
-                if(c1.Food > 5) return c1;
-                }
-                
-            } 
-        }   
+              for(int dy = -r; dy < r;dy++)
+              {
+                  if(Math.Max(math.abs(dx),math.abs(dy)) != r) continue;
+                  int x = start._PlaceInGrid.x + dx;
+                  int y = start._PlaceInGrid.y + dy;
+
+                  if(x < 0 || y < 0 || x >= cellsManager._GridSize.x ||  y >= cellsManager._GridSize.x) continue;
+
+                  Cell CurrentCell = cellsManager.GetCellByCords(x,y);
+                  int distance = dx + dy;
+
+
+                  if(IsMatch(CurrentCell) && distance < BestDis)
+                  {
+                      Best = CurrentCell;
+                      BestDis = distance;
+                  }
+              }  
+            }
+
+            if(Best != null) return Best;
+        }
+
         return null;
     }
 }
