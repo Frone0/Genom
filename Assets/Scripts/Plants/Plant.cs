@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Plant : IFood
+public class Plant : IFood,ISimulationed
 {
   int TimeToGrow;
   public int timer;
@@ -27,6 +27,22 @@ public class Plant : IFood
         {
             Growen();
         }
+  }
+
+  public void Set(PlantSO data)
+  {
+    SimulationManager.Instance.AddObject(this);
+  }
+
+  public void Simulate()
+  {
+    timer++;
+
+    if(timer >= TimeToGrow)
+    {
+      Growen();
+      SimulationManager.Instance.RemoveObject(this);
+    }
   }
   
 }

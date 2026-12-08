@@ -5,6 +5,8 @@ public class PlantsGeneration : MonoBehaviour
 {
    CellsManager cellsManager = CellsManager.Instance;
 
+   public PlantSO[] data;
+
     void GeneratePlantsOnMap()
     {
        for (int x = 0; x < cellsManager._GridSize.x; x++)
@@ -13,9 +15,11 @@ public class PlantsGeneration : MonoBehaviour
            {
                Cell cell = cellsManager.GetCellByCords(x,y);
 
-               if(Random.Range(0,3) == 1)
+                if(Random.Range(0,3) == 1)
                 {
-                   cell.plant = null;
+                   Plant p = new Plant();
+                   p.Set(data[Random.Range(0,data.Length)]);
+                   cell.plant = p;
                 }
             
            }

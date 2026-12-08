@@ -2,14 +2,12 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class Animal : Creature, CreatureInterface
+public class Animal : Creature,ISimulationed
 {
     bool IsWalking;
-    bool HaveCellWithAnotherAnimal;
-
     void Start()
     {
-        CreaturesManager.Instance.Creatures.Add(this);
+        SimulationManager.Instance.AddObject(this);
     }
     void Update()
     {
@@ -38,7 +36,7 @@ public class Animal : Creature, CreatureInterface
         return Fullness + food.Amount <= MaxFullness;
     }
 
-    public void EnergyConsumePerSec()
+    public void Simulate()
     {
         float EnergyChange = 0; 
         EnergyChange -= 0.2f;
