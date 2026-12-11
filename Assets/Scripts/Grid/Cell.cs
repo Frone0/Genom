@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using System.Collections.Generic;
 
 public class Cell
 {
@@ -21,6 +22,17 @@ public class Cell
     public void SetColor()
     {
         float red = _Temperature;
+    }
+    public Cell GetRandomFreeNeigbourCell()
+    {
+        
+        int start = UnityEngine.Random.Range(0, neigbource.Length);
+        for (int i = 0; i < neigbource.Length; i++)
+        {
+            Cell c = neigbource[(start + i) % neigbource.Length];
+            if (c != null && c.CreatureInCell == null) return c;
+        }
+        return null;
     }
 }
 

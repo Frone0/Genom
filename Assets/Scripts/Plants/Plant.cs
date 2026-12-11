@@ -17,6 +17,9 @@ public class Plant : IFood,ISimulationed
   public int Eat()
   {
     if(!CanBeEaten) return 0;
+    CanBeEaten = false;
+    SimulationManager.Instance.RemoveObject(this);
+    plantsGeneration.RemovePlant(CellsManager.Instance.GetCellByCords(PositionInGrid.x,PositionInGrid.y));
     return data.FoodAmount;
   } 
 
@@ -39,11 +42,10 @@ public class Plant : IFood,ISimulationed
   {
     timer++;
 
-    if(timer >= data.TimeToGrow)
+    if(timer >= data.TimeToGrow && !IsGrowen)
     {
       Growen();
       timer = 0;
-      SimulationManager.Instance.RemoveObject(this);
       return;
     }
 

@@ -17,6 +17,9 @@ public class Creature : MonoBehaviour
     public bool ReproductionByDivision = true;
     public bool IsPhotosynosis;
     public int Vision;
+
+    public float EnergyConsume;
+    public float FoodConsume;
     [NonSerialized] public Cell CurrentCell;
     [NonSerialized] public Cell PreviusCell;
     public FoodType FoodCanEat;
@@ -33,15 +36,46 @@ public class Creature : MonoBehaviour
         }
     }
 
+    public void SetGenom(List<float> gen)
+    {
+    Genom.Gen.Clear();
+    for(int i = 0; i < gen.Count;i++)
+    {
+    Genom.Gen.Add(gen[i] + UnityEngine.Random.Range(-10f,10f));
+    }
 
+    SetValuesFromGenom();
+    }
+
+     public void SetRandomValues()
+    {
+    Genom.Gen.Clear();
+    for(int i = 0; i < 10;i++)
+    {
+      Genom.Gen.Add(UnityEngine.Random.Range(-40,40));
+    }
+
+    SetValuesFromGenom();
+    }
 
     public void SetValuesFromGenom()
     {
-        MaxHealth = Genom.Gen[0];
-        MaxEnergy = Genom.Gen[1];
-        Strenght = Genom.Gen[2];
+        MaxHealth = 100 + Genom.Gen[0];
+        MaxEnergy = 120 + Genom.Gen[1];
+        MaxFullness = 100 + Genom.Gen[2];
 
-        IsPhotosynosis = Genom.Gen[3] > 0;
+        Health = MaxHealth / 2;
+        Energy = MaxEnergy;
+        Fullness = MaxFullness / 2;
+
+        EnergyConsume = 0.15f + MaxFullness * 0.005f * Vision / 2;
+        FoodConsume = 1f + MaxHealth * 0.005f;
+
+        Strenght = 100 + Genom.Gen[3];
+
+        IsPhotosynosis = Genom.Gen[4] > 0;
+
+        SetColor();
     }
 
     public void SetColor()
@@ -54,13 +88,15 @@ public class Creature : MonoBehaviour
         Mathf.InverseLerp(-225, 225, red),
         Mathf.InverseLerp(-225, 225, green),
         Mathf.InverseLerp(-225, 225, blue));
+
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        sr.color = color;
     }
 
     public void SetCurrentCell()
     {
         CurrentCell = CellsManager.Instance.GetCell(transform.position);
 
-        if(PreviusCell == null)
         if(CurrentCell != PreviusCell)
         {
         CurrentCell.CreatureInCell = this;
@@ -70,7 +106,7 @@ public class Creature : MonoBehaviour
         }
     }
 
-    public void ChangeFullness(int Amount)
+    public void ChangeFullness(float Amount)
     {
         Fullness = math.clamp(Fullness + Amount,0,MaxFullness);
     }
@@ -79,9 +115,9 @@ public class Creature : MonoBehaviour
     {
         int Amount = food.Eat();
 
-        Fullness += (int)(Amount / 1.2);
-        Energy += Amount * 1.5f;
-        Mass += Amount;
+        Fullness += Amount;
+        Energy += Amount * 2f;
+        ChangeMass(Amount / 1.1f);
     }
 
     public IFood GetMyTypeFood(Cell cell)
@@ -104,7 +140,7 @@ public class Creature : MonoBehaviour
         Age += Amount;
     }
 
-    public void GainMass(int Amount)
+    public void ChangeMass(float Amount)
     {
         Mass += Amount;
     }

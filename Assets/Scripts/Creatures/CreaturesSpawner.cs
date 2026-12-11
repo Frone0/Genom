@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CreaturesSpawner : MonoBehaviour
@@ -20,10 +21,11 @@ public class CreaturesSpawner : MonoBehaviour
         }
     }
 
-    public void SpawnCreature(Cell CellToSpawn,Creature parent)
+    public void SpawnCreature(Cell CellToSpawn,Genom parent)
     {
         Creature creature = Instantiate(CreaturePrefab,CellToSpawn._WorldPosition,transform.rotation).GetComponent<Creature>();
-        if(parent == null) {creature.Genom.SetRandomValues(); return;}
-        if(parent != null) creature.Genom.CopeGenomWithMutations(parent.Genom.Gen);
+
+        if(parent == null) {creature.SetRandomValues(); return;}
+        if(parent != null) creature.SetGenom(parent.Gen);
     }
 }

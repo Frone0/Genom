@@ -108,7 +108,7 @@ MonoBehaviour:
   Mass: 10
   Health: 10
   MaxHealth: 100
-  Fullness: 70
+  Fullness: 40
   MaxFullness: 100
   Energy: 70
   MaxEnergy: 100

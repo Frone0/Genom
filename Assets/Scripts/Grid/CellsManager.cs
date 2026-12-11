@@ -63,11 +63,15 @@ public class CellsManager : MonoBehaviour
     public Cell GetCell(Vector3 pos)
     {
         Vector3Int cords = TileMap.WorldToCell(pos);
-        return _Cells[cords.x,cords.y];
+        if(!IsInGrid(cords.x,cords.y)) return null;
+        return GetCellByCords(cords.x,cords.y);
     }
+
+    bool IsInGrid(int x,int y){return x >= 0 && y >= 0 && x <= _GridSize.x && y <= _GridSize.y;}
 
     public Cell GetCellByCords(int x,int y)
     {
+         if(!IsInGrid(x,y)) return null;
          return _Cells[x,y];
     }
 

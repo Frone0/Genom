@@ -9,16 +9,18 @@ public class MouseControl : MonoBehaviour
         {
         Vector2 ScreenPos = Mouse.current.position.ReadValue();
         Vector3 ClikckPos = Camera.main.ScreenToWorldPoint(ScreenPos);
+
         ClikckPos.z = 0;
 
         Cell ChosedCell = CellsManager.Instance.GetCell(ClikckPos);
+        if(ChosedCell == null) return;
 
         Debug.Log(ClikckPos);
         UIManager.Instance.SetCellPanel(ChosedCell);
 
         if(ChosedCell.CreatureInCell == null) return;
-
         UIManager.Instance.SetCreaturePanel(ChosedCell.CreatureInCell);
+
         }
     }
 }

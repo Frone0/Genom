@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Fruit
   m_EditorClassIdentifier: Assembly-CSharp::PlantSO
   NameOfPlant: Fruit
-  TimeToGrow: 10
-  FoodAmount: 5
-  TimeToSpread: 20
+  TimeToGrow: 15
+  FoodAmount: 10
+  TimeToSpread: 30

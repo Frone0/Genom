@@ -16,7 +16,7 @@ public class PlantsGeneration : MonoBehaviour
            {
                Cell cell = cellsManager.GetCellByCords(x,y);
 
-                if(Random.Range(0,3) == 1)
+                if(Random.Range(0,5) == 1)
                 {
                   SpawnPlant(cell,data[Random.Range(0,data.Length)]);
                 }
@@ -31,5 +31,11 @@ public class PlantsGeneration : MonoBehaviour
        Plant p = new Plant();
        p.Set(plant,cell._PlaceInGrid,this);
        cell.plant = p;
+    }
+
+    public void RemovePlant(Cell cell)
+    {
+      if(cell == null || cell.plant == null ) return;
+      cell.plant  = null;
     }
 }
