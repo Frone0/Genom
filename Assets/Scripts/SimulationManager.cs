@@ -31,7 +31,7 @@ public class SimulationManager : MonoBehaviour
     {
         while (true)
         {
-            foreach(ISimulationed s in SimulationsObjects)
+            foreach(ISimulationed s in SimulationsObjects.ToArray())
             {
                 s.Simulate();
             }

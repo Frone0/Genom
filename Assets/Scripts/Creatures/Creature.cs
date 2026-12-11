@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 using System;
+
 public class Creature : MonoBehaviour
 {
     public float Age;
@@ -17,9 +18,10 @@ public class Creature : MonoBehaviour
     public bool IsPhotosynosis;
     public int Vision;
     [NonSerialized] public Cell CurrentCell;
+    [NonSerialized] public Cell PreviusCell;
     public FoodType FoodCanEat;
 
-    Genom Genom;
+    public Genom Genom = new Genom();
 
     Color color; //Red - More MaxEnergy, Green - More MaxHp, Blue - Strenght
 
@@ -30,6 +32,8 @@ public class Creature : MonoBehaviour
             Genom.Gen[i] = (gen1[i] + gen2[i]) / 2;
         }
     }
+
+
 
     public void SetValuesFromGenom()
     {
@@ -55,6 +59,15 @@ public class Creature : MonoBehaviour
     public void SetCurrentCell()
     {
         CurrentCell = CellsManager.Instance.GetCell(transform.position);
+
+        if(PreviusCell == null)
+        if(CurrentCell != PreviusCell)
+        {
+        CurrentCell.CreatureInCell = this;
+        if (PreviusCell != null) PreviusCell.CreatureInCell = null;
+
+        PreviusCell = CurrentCell;
+        }
     }
 
     public void ChangeFullness(int Amount)
@@ -86,9 +99,18 @@ public class Creature : MonoBehaviour
         Energy = math.clamp(Energy + Amount,0,MaxEnergy);
     }
 
+    public void ChangeAge(int Amount)
+    {
+        Age += Amount;
+    }
+
     public void GainMass(int Amount)
     {
         Mass += Amount;
     }
-   
+
+    public void ChangeHealth(int Amount)
+    {
+        Health += Amount;
+    }
 }

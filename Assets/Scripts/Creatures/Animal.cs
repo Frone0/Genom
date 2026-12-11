@@ -9,46 +9,70 @@ public class Animal : Creature,ISimulationed
     {
         SimulationManager.Instance.AddObject(this);
     }
-    void Update()
+    bool CanEat()
+    {
+        IFood food = GetMyTypeFood(CurrentCell);
+        if(food == null || !food.CanBeEaten) return false;
+        return Fullness < MaxFullness;
+    }
+    public void Simulate()
+    {
+        float EnergyChange = 0; 
+        EnergyChange -= 0.2f;
+        if(IsWalking) EnergyChange -= 1f - Mass / 5;
+
+        ChangeEnergy(EnergyChange);
+        ChangeFullness(-2);
+        ChangeAge(1);
+        if(!CheckIfCanLive()) Die();
+        ControlHealt();
+
+        Thinking();
+    }
+
+    void ControlHealt()
+    {
+        if(Fullness <= 0) ChangeHealth(-5);
+        if(Health < 100 && Fullness > 30) Health += 3;
+    }
+
+    void Die()
+    {
+        CurrentCell.Meat += Mass / 1.2f;
+        Destroy(gameObject);
+    }
+
+    void Thinking()
     {
         SetCurrentCell();
 
         if(IsHungry() && CanEat()) Eat(GetMyTypeFood(CurrentCell));
         if(IsStarvingAndHaveEnergy()) Walk(FindCellWithFood());
+        if(CanDivide()) Reproduct(FindFreeCell());
+        
     }
 
-
-    bool IsHungry()
+    void Reproduct(Cell FreeCell)
     {
-        return Fullness < MaxFullness - 10;
+    CreaturesSpawner.Instance.SpawnCreature(FreeCell,this);
+    ChangeEnergy(-10);
+    ChangeFullness(-25);
     }
 
-    bool IsStarvingAndHaveEnergy() 
+    bool IsHungry() {return Fullness < MaxFullness - 10;}
+    bool IsStarvingAndHaveEnergy() {return Fullness < 40 && Energy > 15; }
+    bool CanDivide() {return Energy > 60 && Fullness > 60;}
+    bool CanReproductWithAnother()  {return Energy > 60 && FindCellWithSameGen() != null;}
+    bool CheckIfCanLive() {return Age < 100 && Health > 0;}
+
+    Cell FindFreeCell()
     {
-        return Fullness < 40 && Energy > 15;
+       foreach(Cell c in CurrentCell.neigbource)
+       {
+           if(c.CreatureInCell == null) return c;
+       }
+       return null;
     }
-
-    bool CanEat()
-    {
-        IFood food = GetMyTypeFood(CurrentCell);
-
-        if(food == null || !food.CanBeEaten) return false;
-        return Fullness + food.Amount <= MaxFullness;
-    }
-
-    public void Simulate()
-    {
-        float EnergyChange = 0; 
-        EnergyChange -= 0.2f;
-        if(IsWalking)
-        {
-            EnergyChange -= 1f + Mass / 5; 
-        }
-
-        ChangeEnergy(EnergyChange);
-        ChangeFullness(-2);
-    }
-
     void Walk(Cell TargetCell)
     {
         if(IsWalking || TargetCell == null) return;
@@ -70,23 +94,24 @@ public class Animal : Creature,ISimulationed
 
     Cell FindCellWithFood()
     {
-        Func<Cell,bool> check = c => c.Meat > 0;
-        if(FoodCanEat == FoodType.Plant) 
-        {
-        check = c => c.plant.CanBeEaten;
-        }
+        Func<Cell,Creature,bool> check = (Cell,Creature) 
+        => Creature.FoodCanEat == FoodType.Plant 
+        ? Cell.Meat > 0 && Cell.CreatureInCell == null 
+        : Cell.plant.CanBeEaten && Cell.CreatureInCell == null;
 
-        
-        Cell foodcell = CellsSearch.FindNearest(CurrentCell,Vision, check);
+        Cell foodcell = CellsSearch.FindNearest(CurrentCell,Vision,this, check);
 
-        if(foodcell != null)
-        {
-            return foodcell;
-        }
-        else
-        {
-            return CurrentCell.neigbource[UnityEngine.Random.Range(0,8)];
-        }
+        if(foodcell != null) return foodcell;
+        return CurrentCell.neigbource[UnityEngine.Random.Range(0,8)];
+    }
 
+    Cell FindCellWithSameGen()
+    {
+        Func<Cell,Creature,bool> check = (Cell,Creature) => Cell.CreatureInCell == null 
+        ? false 
+        : GenomSimiliarityCheck.IsSimilarGenom(Cell.CreatureInCell.Genom.Gen,Creature.Genom.Gen);
+
+        Cell CellWithSameGen = CellsSearch.FindNearest(CurrentCell,Vision,this, check);
+        return CellWithSameGen;
     }
 }

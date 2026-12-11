@@ -3,12 +3,13 @@ using UnityEngine;
 
 public class PlantsGeneration : MonoBehaviour
 {
-   CellsManager cellsManager = CellsManager.Instance;
+   
 
    public PlantSO[] data;
 
-    void GeneratePlantsOnMap()
+    public void GeneratePlantsOnMap()
     {
+      CellsManager cellsManager = CellsManager.Instance;
        for (int x = 0; x < cellsManager._GridSize.x; x++)
        {
            for (int y = 0; y < cellsManager._GridSize.y; y++)
@@ -17,12 +18,18 @@ public class PlantsGeneration : MonoBehaviour
 
                 if(Random.Range(0,3) == 1)
                 {
-                   Plant p = new Plant();
-                   p.Set(data[Random.Range(0,data.Length)]);
-                   cell.plant = p;
+                  SpawnPlant(cell,data[Random.Range(0,data.Length)]);
                 }
             
            }
        }
+    }
+
+    public void SpawnPlant(Cell cell,PlantSO plant)
+    {
+       if(cell == null || cell.plant != null ) return;
+       Plant p = new Plant();
+       p.Set(plant,cell._PlaceInGrid,this);
+       cell.plant = p;
     }
 }

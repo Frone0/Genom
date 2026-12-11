@@ -1,48 +1,65 @@
 using UnityEngine;
+using System;
 
 public class Plant : IFood,ISimulationed
 {
-  int TimeToGrow;
-  public int timer;
+  int TimeToSpread;
+  int timer;
+  public PlantSO data;
+
+  PlantsGeneration plantsGeneration;
 
   public FoodType Type { get; }
   public bool CanBeEaten { get; private set;}
-  public int Amount {get;}
+  bool IsGrowen;
+  Vector2Int PositionInGrid;
+
   public int Eat()
   {
     if(!CanBeEaten) return 0;
-    return Amount;
+    return data.FoodAmount;
   } 
 
   void Growen()
   {
      CanBeEaten = true;  
+     IsGrowen = true;
   }
 
-  public void UpdateTime()
-  {
-      timer++;
-
-      if(timer > TimeToGrow)
-        {
-            Growen();
-        }
-  }
-
-  public void Set(PlantSO data)
+  public void Set(PlantSO data, Vector2Int PosInGrid,PlantsGeneration generator)
   {
     SimulationManager.Instance.AddObject(this);
+    PositionInGrid = PosInGrid;
+    plantsGeneration = generator;
+
+    this.data = data;
   }
 
   public void Simulate()
   {
     timer++;
 
-    if(timer >= TimeToGrow)
+    if(timer >= data.TimeToGrow)
     {
       Growen();
+      timer = 0;
       SimulationManager.Instance.RemoveObject(this);
+      return;
+    }
+
+    if(timer >= data.TimeToSpread)
+    {
+      timer = 0;
+      Spread();
     }
   }
-  
+
+  public void Spread()
+  {
+    Cell me = CellsManager.Instance.GetCellByCords(PositionInGrid.x,PositionInGrid.y);
+    Cell Target = me.neigbource[UnityEngine.Random.Range(0,8)];
+    plantsGeneration.SpawnPlant(Target,data);
+  }  
+
+
 }

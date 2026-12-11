@@ -4,7 +4,7 @@ using UnityEngine;
 
 public static class CellsSearch
 {
-     public static Cell FindNearest(Cell start,int Vision,Func<Cell,bool> IsMatch)
+     public static Cell FindNearest(Cell start,int Vision,Creature creature,Func<Cell,Creature,bool> IsMatch)
     {
         CellsManager cellsManager = CellsManager.Instance;
 
@@ -27,7 +27,7 @@ public static class CellsSearch
                   int distance = dx + dy;
 
 
-                  if(IsMatch(CurrentCell) && distance < BestDis)
+                  if(IsMatch(CurrentCell,creature) && distance < BestDis)
                   {
                       Best = CurrentCell;
                       BestDis = distance;

@@ -1,7 +1,6 @@
-using Unity.Collections;
-using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+
 
 public enum CellType
 {
@@ -71,4 +70,10 @@ public class CellsManager : MonoBehaviour
     {
          return _Cells[x,y];
     }
+
+    public Cell GetRandomCell()
+    {
+        return _Cells[Random.Range(0,_GridSize.x),Random.Range(0,_GridSize.y)];
+    }
+
 }

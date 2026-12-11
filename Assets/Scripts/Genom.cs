@@ -7,14 +7,25 @@ public class Genom
 
   public void SetRandomValues()
   {
-    for(int i = 0; i < Gen.Count;i++)
+    Gen.Clear();
+    for(int i = 0; i < 10;i++)
     {
-        Gen[i] = Random.Range(-10,10);
+      Gen.Add(Random.Range(-10,10));
     }
   }
+
+    public void CopeGenomWithMutations(List<float> gen)
+    {
+      Gen.Clear();
+      for(int i = 0; i < Gen.Count;i++)
+      {
+      Gen.Add(gen[i] + Random.Range(-0.1f,0.1f));
+      }
+    }
 
   public void ConnectGenoms()
   {
       
   }
+
 }

@@ -1,8 +1,6 @@
 using UnityEngine;
 using System;
-using System.Collections.Generic;
 
-[Serializable]
 public class Cell
 {
     public Vector2Int _PlaceInGrid;
@@ -16,6 +14,7 @@ public class Cell
     public CellType cellType;
     public float Meat;
     public Plant plant;
+    public Creature CreatureInCell;
     public float Fertilizers;
     [NonSerialized] public Cell[] neigbource = new Cell[9];
 

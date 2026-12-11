@@ -17,14 +17,8 @@ public class MapGeneration : MonoBehaviour
     [SerializeField] TileBase Montains;
     [SerializeField] TileBase sand;
 
-   
-    void Start()
-    {
-        Generation();
-    }
-
     // Update is called once per frame
-    void Generation()
+    public void Generation()
     {
         sid = Random.Range(0,999999);
 
@@ -38,13 +32,13 @@ public class MapGeneration : MonoBehaviour
 
          Vector3Int RealCords = new Vector3Int(i,j,0);
 
-         TileBase tile = Water;
-         CellType type = CellType.Water;
+         TileBase tile = Ground;
+         CellType type = CellType.Grass;
 
-            if(PerlinNoiseResult < 0.4f){tile = Water; type = CellType.Water;}
-            else if(PerlinNoiseResult < 0.5f){tile = sand; type = CellType.Sand;}
-            else if(PerlinNoiseResult < 0.8){tile = Ground; type = CellType.Grass;}
-            else if(PerlinNoiseResult <= 1){tile = Montains; type = CellType.Mountain;}
+          // if(PerlinNoiseResult < 0.4f){tile = Water; type = CellType.Grass;}
+          // else if(PerlinNoiseResult < 0.5f){tile = sand; type = CellType.Grass;}
+          // else if(PerlinNoiseResult < 0.8){tile = Ground; type = CellType.Grass;}
+          // else if(PerlinNoiseResult <= 1){tile = Montains; type = CellType.Grass;}
 
             TileMap.SetTile(RealCords,tile);
             CellsManager.Instance.SetCell(i,j,type);
