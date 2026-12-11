@@ -46,14 +46,23 @@ public class Animal : Creature,ISimulationed
 
     void Die()
     {
-        CurrentCell.Meat += Mass / 1.2f;
+        CurrentCell.Meat += Mass / 1.4f;
         SimulationManager.Instance.RemoveObject(this);
         Destroy(gameObject);
     }
 
     void Thinking()
     {
+        if(IsPredator){PredatorThink(); return;}
         if(IsHungry() && CanEat()) Eat(GetMyTypeFood(CurrentCell));
+        if(HasEnergyToFindFood()) Walk(FindCellWithFood());
+        if(CanDivide()) Reproduct(FindFreeCell());
+    }
+
+    void PredatorThink()
+    {
+        if(IsHungry() && CanEat()) EatMeat();
+        if(CanHunt())Hunt();
         if(HasEnergyToFindFood()) Walk(FindCellWithFood());
         if(CanDivide()) Reproduct(FindFreeCell());
     }
@@ -67,10 +76,10 @@ public class Animal : Creature,ISimulationed
     ChangeFullness(-30);
     }
 
-    bool IsHungry() {return Fullness < MaxFullness - 10;}
-    bool HasEnergyToFindFood() {return Energy > 15;}
-    bool CanDivide() {return Energy > 40 && Fullness > 40;}
-    bool CanReproductWithAnother()  {return Energy > 60 && FindCellWithSameGen() != null;}
+    bool IsHungry() {return Fullness < MaxFullness - 15;}
+    bool HasEnergyToFindFood() {return Energy > MaxEnergy * 0.15;}
+    bool CanDivide() {return Energy > MaxEnergy * 0.4 && Fullness > MaxFullness * 0.4;}
+    bool CanReproductWithAnother(){return Energy > MaxEnergy * 0.6 && FindCellWithSameGen() != null;}
     bool CheckIfCanLive() {return Age < 50 && Health > 0 && Mass > 0;}
 
     Cell FindFreeCell()
@@ -119,5 +128,28 @@ public class Animal : Creature,ISimulationed
 
         Cell CellWithSameGen = CellsSearch.FindNearest(CurrentCell,Vision,this, check);
         return CellWithSameGen;
+    }
+
+    Creature FindTarget()
+    {
+         Func<Cell,Creature,bool> check = (Cell,Creature) => Cell.CreatureInCell == null
+         ? false 
+         : Cell.CreatureInCell.IsPredator == false; 
+
+         Cell CellWithCreature = CellsSearch.FindNearest(CurrentCell,Vision,this, check);
+
+         if(CellWithCreature != null) return CellWithCreature.CreatureInCell;
+
+         return null;
+    }
+
+    bool CanHunt(){return Energy > 40 && Fullness < MaxFullness * 0.5f;}
+
+    void Hunt()
+    {
+        Creature target = FindTarget();
+        if(target == null) return;
+        ChangeEnergy(-25);
+        target.ChangeHealth(Strenght);
     }
 }

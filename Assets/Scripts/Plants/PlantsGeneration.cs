@@ -14,12 +14,12 @@ public class PlantsGeneration : MonoBehaviour
        {
            for (int y = 0; y < cellsManager._GridSize.y; y++)
            {
-               Cell cell = cellsManager.GetCellByCords(x,y);
+              Cell cell = cellsManager.GetCellByCords(x,y);
 
-                if(Random.Range(0,5) == 1)
-                {
-                  SpawnPlant(cell,data[Random.Range(0,data.Length)]);
-                }
+              if(Random.Range(0,6) == 1)
+              {
+                SpawnPlant(cell,data[Random.Range(0,data.Length)]);
+              }
             
            }
        }

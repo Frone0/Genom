@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlantSO
   NameOfPlant: Vegetable
   TimeToGrow: 20
-  FoodAmount: 15
-  TimeToSpread: 40
+  FoodAmount: 12
+  TimeToSpread: 30

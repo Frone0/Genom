@@ -67,7 +67,7 @@ public class CellsManager : MonoBehaviour
         return GetCellByCords(cords.x,cords.y);
     }
 
-    bool IsInGrid(int x,int y){return x >= 0 && y >= 0 && x <= _GridSize.x && y <= _GridSize.y;}
+    bool IsInGrid(int x,int y){return x >= 0 && y >= 0 && x < _GridSize.x && y < _GridSize.y;}
 
     public Cell GetCellByCords(int x,int y)
     {

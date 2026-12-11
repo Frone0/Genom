@@ -19,10 +19,6 @@ public class Cell
     public float Fertilizers;
     [NonSerialized] public Cell[] neigbource = new Cell[9];
 
-    public void SetColor()
-    {
-        float red = _Temperature;
-    }
     public Cell GetRandomFreeNeigbourCell()
     {
         

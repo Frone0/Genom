@@ -15,8 +15,9 @@ public class Creature : MonoBehaviour
     public float MaxEnergy;
     public float Strenght;
     public bool ReproductionByDivision = true;
-    public bool IsPhotosynosis;
     public int Vision;
+
+    public bool IsPredator;
 
     public float EnergyConsume;
     public float FoodConsume;
@@ -41,7 +42,7 @@ public class Creature : MonoBehaviour
     Genom.Gen.Clear();
     for(int i = 0; i < gen.Count;i++)
     {
-    Genom.Gen.Add(gen[i] + UnityEngine.Random.Range(-10f,10f));
+    Genom.Gen.Add(gen[i] + UnityEngine.Random.Range(-2f,2f));
     }
 
     SetValuesFromGenom();
@@ -52,7 +53,7 @@ public class Creature : MonoBehaviour
     Genom.Gen.Clear();
     for(int i = 0; i < 10;i++)
     {
-      Genom.Gen.Add(UnityEngine.Random.Range(-40,40));
+      Genom.Gen.Add(UnityEngine.Random.Range(-50,50));
     }
 
     SetValuesFromGenom();
@@ -61,28 +62,41 @@ public class Creature : MonoBehaviour
     public void SetValuesFromGenom()
     {
         MaxHealth = 100 + Genom.Gen[0];
-        MaxEnergy = 120 + Genom.Gen[1];
+        MaxEnergy = 100 + Genom.Gen[1];
         MaxFullness = 100 + Genom.Gen[2];
 
         Health = MaxHealth / 2;
         Energy = MaxEnergy;
         Fullness = MaxFullness / 2;
 
-        EnergyConsume = 0.15f + MaxFullness * 0.005f * Vision / 2;
-        FoodConsume = 1f + MaxHealth * 0.005f;
+        if(Genom.Gen[4] > 30)
+        {
+        IsPredator = true;
+        FoodCanEat = FoodType.Meat;
+        }
+
+        if(Genom.Gen[5] > 40)
+        {
+            Vision = 2;
+        }
+        else
+        {
+            Vision = 1;
+        }
+
+        EnergyConsume = 0.15f + MaxFullness * 0.01f * Vision;
+        FoodConsume = 1f + MaxHealth * 0.01f  + MaxEnergy * 0.01f;
 
         Strenght = 100 + Genom.Gen[3];
-
-        IsPhotosynosis = Genom.Gen[4] > 0;
 
         SetColor();
     }
 
     public void SetColor()
     {
-        float red = MaxEnergy + (IsPhotosynosis ? -30 : 30);
-        float green = MaxHealth + (IsPhotosynosis ? 30 : -30);
-        float blue = Strenght;
+        float red = MaxEnergy + (IsPredator ? 50 : -50);
+        float green = MaxHealth + (IsPredator ? -50 : 50);
+        float blue = Strenght + (IsPredator ? -50 : 50);;
 
         color = new Color(
         Mathf.InverseLerp(-225, 225, red),
@@ -113,19 +127,32 @@ public class Creature : MonoBehaviour
 
     public void Eat(IFood food)
     {
-        int Amount = food.Eat();
+       int Amount = food.Eat();
+       GetFood(Amount);
+    }
 
-        Fullness += Amount;
-        Energy += Amount * 2f;
-        ChangeMass(Amount / 1.1f);
+    public void GetFood(float Amount)
+    {
+        ChangeFullness(Amount * (IsPredator ? 1f : 1));
+        ChangeEnergy(Amount * 1.5f);
+        ChangeMass(Amount / 1.2f);
+    }
+
+    public void EatMeat()
+    {
+        float MaxCanEat = MaxFullness - Fullness;
+        float eat = math.clamp(CurrentCell.Meat,0,MaxCanEat);
+        GetFood(math.clamp(CurrentCell.Meat,0,MaxCanEat));
+        CurrentCell.Meat -= eat;
     }
 
     public IFood GetMyTypeFood(Cell cell)
     {
         if(FoodCanEat == FoodType.Plant && cell.plant != null)
         {
-          return cell.plant;
+        return cell.plant;
         }
+
 
         return null;
     }
@@ -145,8 +172,8 @@ public class Creature : MonoBehaviour
         Mass += Amount;
     }
 
-    public void ChangeHealth(int Amount)
+    public void ChangeHealth(float Amount)
     {
-        Health += Amount;
+        Health = math.clamp(Health + Amount, 0, MaxHealth);
     }
 }

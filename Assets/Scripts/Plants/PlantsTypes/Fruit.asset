@@ -15,4 +15,4 @@ MonoBehaviour:
   NameOfPlant: Fruit
   TimeToGrow: 15
   FoodAmount: 10
-  TimeToSpread: 30
+  TimeToSpread: 20
