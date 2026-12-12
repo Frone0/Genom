@@ -3,20 +3,10 @@ using UnityEngine;
 
 public class OverAllData : MonoBehaviour
 {
-
     [SerializeField] TMP_Text _TotalTxT;
  
-    public void SetData(Cell cell)
+    public void SetData(int total)
     {
-        _TotalTxT.text = "Total: " + 0;
+        _TotalTxT.text = "Total: " + total.ToString();
     }
-
-    string CellName(CellType type) => type switch
-    {
-        CellType.Grass => "Grass",
-        CellType.Water => "Water",
-        CellType.Sand => "Sand",
-        _ => "No type"   
-    };
-
 }

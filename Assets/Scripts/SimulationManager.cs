@@ -17,14 +17,22 @@ public class SimulationManager : MonoBehaviour
         StartCoroutine(SimulationTimer());
     }
 
+    int TotalCreatures;
+
     public void AddObject(ISimulationed obj)
     {
         SimulationsObjects.Add(obj);
+        if(obj is Creature) TotalCreatures++;
+
+        UIManager.Instance.SetOverAllDataPanel(TotalCreatures);
     }
 
     public void RemoveObject(ISimulationed obj)
     {
         SimulationsObjects.Remove(obj);
+        if(obj is Creature) TotalCreatures--;
+
+        UIManager.Instance.SetOverAllDataPanel(TotalCreatures);
     }
 
     IEnumerator SimulationTimer()
@@ -35,6 +43,7 @@ public class SimulationManager : MonoBehaviour
             {
                 s.Simulate();
             }
+
             yield return new WaitForSeconds(0.1f);
         }
     }

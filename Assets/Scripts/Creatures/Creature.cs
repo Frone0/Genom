@@ -42,7 +42,7 @@ public class Creature : MonoBehaviour
     Genom.Gen.Clear();
     for(int i = 0; i < gen.Count;i++)
     {
-    Genom.Gen.Add(gen[i] + UnityEngine.Random.Range(-2f,2f));
+    Genom.Gen.Add(gen[i] + UnityEngine.Random.Range(-10f,10f));
     }
 
     SetValuesFromGenom();
@@ -69,7 +69,7 @@ public class Creature : MonoBehaviour
         Energy = MaxEnergy;
         Fullness = MaxFullness / 2;
 
-        if(Genom.Gen[4] > 30)
+        if(Genom.Gen[4] > 5)
         {
         IsPredator = true;
         FoodCanEat = FoodType.Meat;
@@ -84,10 +84,10 @@ public class Creature : MonoBehaviour
             Vision = 1;
         }
 
-        EnergyConsume = 0.15f + MaxFullness * 0.01f * Vision;
-        FoodConsume = 1f + MaxHealth * 0.01f  + MaxEnergy * 0.01f;
+        EnergyConsume = 0.1f + MaxFullness * 0.007f * Vision;
+        FoodConsume = 0.2f + MaxHealth * 0.007f  + MaxEnergy * 0.007f;
 
-        Strenght = 100 + Genom.Gen[3];
+        Strenght = 120 + Genom.Gen[3];
 
         SetColor();
     }
@@ -134,8 +134,8 @@ public class Creature : MonoBehaviour
     public void GetFood(float Amount)
     {
         ChangeFullness(Amount * (IsPredator ? 1f : 1));
-        ChangeEnergy(Amount * 1.5f);
-        ChangeMass(Amount / 1.2f);
+        ChangeEnergy(Amount * 1.5f * (IsPredator ? 1f : 1));
+        ChangeMass(Amount / 1.1f);
     }
 
     public void EatMeat()

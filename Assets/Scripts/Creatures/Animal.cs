@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class Animal : Creature,ISimulationed
@@ -30,14 +31,14 @@ public class Animal : Creature,ISimulationed
     void ControlHealt()
     {
         if(Fullness <= 0) ChangeHealth(-10);
-        if(Health < 100 && Fullness > 30) Health += 3;
+        if(Health < MaxHealth && Fullness > 30) ChangeHealth(3);
     }
 
     void Metabolizm()
     {
         float EnergyChange = EnergyConsume;
         float FoodChange = FoodConsume;
-        if(IsWalking) EnergyChange += Mass / 5;
+        if(IsWalking) EnergyChange += Mass / 10;
 
         ChangeEnergy(-EnergyChange);
         ChangeFullness(-FoodChange);
@@ -46,7 +47,7 @@ public class Animal : Creature,ISimulationed
 
     void Die()
     {
-        CurrentCell.Meat += Mass / 1.4f;
+        CurrentCell.Meat += Mass / 1.3f;
         SimulationManager.Instance.RemoveObject(this);
         Destroy(gameObject);
     }
@@ -61,7 +62,7 @@ public class Animal : Creature,ISimulationed
 
     void PredatorThink()
     {
-        if(IsHungry() && CanEat()) EatMeat();
+        if(IsHungry()) EatMeat();
         if(CanHunt())Hunt();
         if(HasEnergyToFindFood()) Walk(FindCellWithFood());
         if(CanDivide()) Reproduct(FindFreeCell());
@@ -72,13 +73,13 @@ public class Animal : Creature,ISimulationed
     if(FreeCell == null) return;
 
     CreaturesSpawner.Instance.SpawnCreature(FreeCell,Genom);
-    ChangeEnergy(-35);
-    ChangeFullness(-30);
+    ChangeEnergy(-55);
+    ChangeFullness(-55);
     }
 
-    bool IsHungry() {return Fullness < MaxFullness - 15;}
+    bool IsHungry() {return Fullness < MaxFullness * 0.7;}
     bool HasEnergyToFindFood() {return Energy > MaxEnergy * 0.15;}
-    bool CanDivide() {return Energy > MaxEnergy * 0.4 && Fullness > MaxFullness * 0.4;}
+    bool CanDivide() {return Energy > MaxEnergy * 0.7 && Fullness > MaxFullness * 0.7;}
     bool CanReproductWithAnother(){return Energy > MaxEnergy * 0.6 && FindCellWithSameGen() != null;}
     bool CheckIfCanLive() {return Age < 50 && Health > 0 && Mass > 0;}
 
@@ -143,13 +144,13 @@ public class Animal : Creature,ISimulationed
          return null;
     }
 
-    bool CanHunt(){return Energy > 40 && Fullness < MaxFullness * 0.5f;}
+    bool CanHunt(){return Energy > 30 && Fullness < MaxFullness * 0.5f;}
 
     void Hunt()
     {
         Creature target = FindTarget();
         if(target == null) return;
         ChangeEnergy(-25);
-        target.ChangeHealth(Strenght);
+        target.ChangeHealth(-50);
     }
 }

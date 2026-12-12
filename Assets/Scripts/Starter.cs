@@ -7,7 +7,13 @@ public class Starter : MonoBehaviour
     void Start()
     {
         mapGeneration.Generation();
-        plantsGeneration.GeneratePlantsOnMap();
+        plantsGeneration.GeneratePlantsOnMap(7);
+        CreaturesSpawner.Instance.SpawnFirstCreautures();
+    }
+
+    public void restart()
+    {
+        plantsGeneration.GeneratePlantsOnMap(100);
         CreaturesSpawner.Instance.SpawnFirstCreautures();
     }
 }

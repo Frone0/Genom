@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: TileMap_11
+  m_Name: GenomSprites_0
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: 1902950070, guid: 32c1b8bc19d1419409339ff9698c25b0, type: 3}
+  m_Sprite: {fileID: 7832352322020739119, guid: 209aa65fbf668f24980b23e2c942fd4d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

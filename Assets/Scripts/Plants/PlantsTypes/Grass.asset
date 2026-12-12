@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Grass
   m_EditorClassIdentifier: Assembly-CSharp::PlantSO
   NameOfPlant: Grass
-  TimeToGrow: 10
-  FoodAmount: 1
-  TimeToSpread: 30
+  TimeToGrow: 4
+  FoodAmount: 10
+  TimeToSpread: 6
+  Tile: {fileID: 11400000, guid: d1eea61983e3f41499eb44f9064e49c6, type: 2}
